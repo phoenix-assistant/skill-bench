@@ -1,0 +1,52 @@
+{
+  "name": "@phoenixaihub/skill-bench",
+  "version": "0.1.0",
+  "description": "A/B testing framework for agent skills and system prompts. Statistical significance for prompt engineering.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "skill-bench": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "llm",
+    "testing",
+    "ab-testing",
+    "prompt-engineering",
+    "agent",
+    "skills",
+    "statistical-testing",
+    "benchmarking"
+  ],
+  "author": "Phoenix Assistant",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phoenix-assistant/skill-bench.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "cli-table3": "^0.6.5",
+    "commander": "^12.1.0",
+    "js-yaml": "^4.1.0",
+    "openai": "^4.52.0",
+    "@anthropic-ai/sdk": "^0.24.0",
+    "p-limit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.14.0",
+    "eslint": "^9.5.0",
+    "typescript": "^5.5.0",
+    "vitest": "^1.6.0"
+  }
+}

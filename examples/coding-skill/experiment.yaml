@@ -1,0 +1,28 @@
+name: "coding-skill-test"
+description: "Does adding a coding skill improve task completion and efficiency?"
+
+task_suite:
+  - name: "fizzbuzz"
+    prompt: "Write a Python function that prints numbers 1-100, replacing multiples of 3 with 'Fizz', multiples of 5 with 'Buzz', and multiples of both with 'FizzBuzz'."
+    evaluator: "code_runs"
+  - name: "binary-search"
+    prompt: "Implement binary search in Python that handles edge cases (empty array, single element, element not found). Return the index or -1."
+    evaluator: "code_runs"
+  - name: "flatten-nested"
+    prompt: "Write a Python function that flattens an arbitrarily nested list. E.g. [1, [2, [3, 4]], 5] → [1, 2, 3, 4, 5]"
+    evaluator: "code_runs"
+
+variants:
+  control:
+    system_prompt: null
+  with_coding_skill:
+    system_prompt: "skills/coding.md"
+
+config:
+  trials: 30
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.7
+  max_tokens: 4096
+  parallel: 5
+  rate_limit: 10

@@ -1,0 +1,29 @@
+name: 'Skill Bench'
+description: 'Run A/B tests on skill/prompt changes and report statistical significance'
+inputs:
+  experiment:
+    description: 'Path to experiment YAML'
+    required: true
+  trials:
+    description: 'Number of trials per variant'
+    default: '30'
+  provider:
+    description: 'LLM provider (openai, anthropic)'
+    default: 'anthropic'
+  model:
+    description: 'Model to use'
+    default: 'claude-sonnet-4-20250514'
+  api-key:
+    description: 'API key for the provider'
+    required: true
+  fail-on-regression:
+    description: 'Fail if statistically significant regression detected'
+    default: 'true'
+outputs:
+  report:
+    description: 'Markdown report'
+  significant:
+    description: 'Whether any significant differences were found'
+runs:
+  using: 'node20'
+  main: 'index.js'

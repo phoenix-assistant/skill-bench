@@ -1,0 +1,28 @@
+name: "writing-style-test"
+description: "Does a writing style guide improve conciseness and clarity?"
+
+task_suite:
+  - name: "explain-git-rebase"
+    prompt: "Explain git rebase to a junior developer in under 200 words."
+    evaluator: "non_empty"
+  - name: "summarize-microservices"
+    prompt: "Summarize the pros and cons of microservices architecture in a brief paragraph."
+    evaluator: "non_empty"
+  - name: "write-error-message"
+    prompt: "Write a user-facing error message for when a payment fails due to insufficient funds. Be helpful and concise."
+    evaluator: "non_empty"
+
+variants:
+  control:
+    system_prompt: null
+  concise_style:
+    system_prompt: "skills/concise.md"
+
+config:
+  trials: 30
+  provider: "openai"
+  model: "gpt-4o"
+  temperature: 0.7
+  max_tokens: 1024
+  parallel: 5
+  rate_limit: 10
